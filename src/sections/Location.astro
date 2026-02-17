@@ -1,0 +1,230 @@
+---
+
+---
+
+<section class="location-section">
+    <div class="container">
+        <h2 class="location-title">Nossa Localização</h2>
+        <p class="location-subtitle">
+            Venha nos visitar! Estamos em Campo Grande, MS!
+        </p>
+
+        <div class="location-grid">
+            <!-- Left: Map + Info -->
+            <div class="location-map-col">
+                <div class="map-wrapper">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3737.5!2d-54.6709!3d-20.5301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9486e503215a99bb%3A0x9163b1524a3374e1!2sCasa%20de%20Ra%C3%A7%C3%B5es%20Favaretto!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+                        width="100%"
+                        height="100%"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="location-info">
+                    <div class="info-item">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#e8a030"
+                            stroke-width="2"
+                        >
+                            <path
+                                d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                            ></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span
+                            >R. Fátima do Sul, 879 - Vila São Jorge da Lagoa,
+                            Campo Grande - MS, 79094-440</span
+                        >
+                    </div>
+                    <div class="info-item">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#e8a030"
+                            stroke-width="2"
+                        >
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span
+                            >Seg–Sex: 08:00–19:00 | Sáb: 08:00–18:00 | Dom:
+                            Fechado</span
+                        >
+                    </div>
+                    <div class="info-item">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#e8a030"
+                            stroke-width="2"
+                        >
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                            ></path>
+                        </svg>
+                        <span>(67) 99285-9521</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Drone Video -->
+            <div class="location-video-col">
+                <div class="video-wrapper">
+                    <video autoplay muted loop playsinline>
+                        <source src="/drone.MP4" type="video/mp4" />
+                        Seu navegador não suporta vídeos.
+                    </video>
+                </div>
+                <p class="video-caption">📍 Vista aérea da nossa loja</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .location-section {
+        background: #3e2723;
+        padding: 100px 0;
+        color: #fff;
+    }
+
+    .location-title {
+        text-align: center;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 800;
+        color: #e8a030;
+        margin-bottom: 10px;
+    }
+
+    .location-subtitle {
+        text-align: center;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 50px;
+    }
+
+    .location-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: stretch;
+    }
+
+    /* Map Column */
+    .location-map-col {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .map-wrapper {
+        border-radius: 18px;
+        overflow: hidden;
+        flex-grow: 1;
+        min-height: 350px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(232, 160, 48, 0.3);
+    }
+
+    .map-wrapper iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 350px;
+    }
+
+    .location-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 12px 20px;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition:
+            background 0.3s,
+            border-color 0.3s;
+    }
+
+    .info-item:hover {
+        background: rgba(232, 160, 48, 0.12);
+        border-color: rgba(232, 160, 48, 0.3);
+    }
+
+    /* Video Column */
+    .location-video-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .video-wrapper {
+        border-radius: 18px;
+        overflow: hidden;
+        flex-grow: 1;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(232, 160, 48, 0.3);
+        position: relative;
+    }
+
+    .video-wrapper video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 350px;
+    }
+
+    .video-caption {
+        text-align: center;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+        font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .location-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .map-wrapper,
+        .map-wrapper iframe,
+        .video-wrapper video {
+            min-height: 280px;
+        }
+
+        .location-info {
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .location-section {
+            padding: 60px 0;
+        }
+
+        .info-item {
+            font-size: 0.8rem;
+            padding: 10px 16px;
+        }
+    }
+</style>

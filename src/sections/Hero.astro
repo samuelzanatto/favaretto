@@ -1,0 +1,300 @@
+---
+
+---
+
+<section class="hero" id="inicio">
+    <div class="hero-brown">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>
+                    Cuide do seu pet com carinho e qualidade: Encontre as
+                    melhores marcas e produtos aqui!
+                </h1>
+                <p>
+                    Nós da Rações Petrolândia temos um compromisso com o
+                    bem-estar do seu pet, sempre prezando pela qualidade.
+                </p>
+                <p>
+                    Oferecemos os melhores produtos e as melhores marcas do
+                    mercado para o seu animalzinho.
+                </p>
+                <p>
+                    Estamos a mais de 30 anos no mercado, buscando sempre o que
+                    há de melhor para você e o seu pet. Seja bem vindo a Rações
+                    Petrolândia.
+                </p>
+            </div>
+            <div class="hero-image">
+                <img
+                    src="/hero-pets.png"
+                    alt="Cão e gato felizes"
+                    width="1920"
+                    height="1920"
+                />
+            </div>
+        </div>
+
+        <!-- Tabs Missão / Valores / Visão -->
+        <div class="container tabs-container">
+            <div class="tabs">
+                <button class="tab active" data-tab="missao">
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        ><circle cx="12" cy="12" r="10"></circle><path
+                            d="M8 14s1.5 2 4 2 4-2 4-2"></path><line
+                            x1="9"
+                            y1="9"
+                            x2="9.01"
+                            y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"
+                        ></line></svg
+                    >
+                    MISSÃO
+                </button>
+                <button class="tab" data-tab="valores">
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        ><path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                        ></path></svg
+                    >
+                    VALORES
+                </button>
+                <button class="tab" data-tab="visao">
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        ><circle cx="12" cy="12" r="10"></circle><line
+                            x1="2"
+                            y1="12"
+                            x2="22"
+                            y2="12"></line><path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                        ></path></svg
+                    >
+                    VISÃO
+                </button>
+            </div>
+            <div class="tab-content">
+                <p class="tab-panel active" id="panel-missao">
+                    Sempre oferecer produtos de alta qualidade e serviços
+                    completos, que promovam a saúde e o bem-estar dos pets, e a
+                    satisfação e confiança de nossos clientes. Comprometidos com
+                    o carinho e cuidado que seus animais de estimação merecem.
+                </p>
+                <p class="tab-panel" id="panel-valores">
+                    Respeito, Honestidade, Transparência e Amor pelos animais.
+                    Foco no cliente e em oferecer um atendimento personalizado,
+                    sempre prezando pela ética e responsabilidade social.
+                </p>
+                <p class="tab-panel" id="panel-visao">
+                    Ser reconhecida como a melhor loja de rações e acessórios da
+                    região, pela qualidade de seus produtos, excelência no
+                    atendimento e compromisso com o bem-estar animal.
+                </p>
+            </div>
+        </div>
+
+        <!-- Wave bottom -->
+        <div class="wave-bottom">
+            <svg
+                viewBox="0 0 1440 120"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    d="M0,40 C360,120 720,0 1080,80 C1260,100 1380,60 1440,40 L1440,120 L0,120 Z"
+                    fill="var(--orange-bg)"></path>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<script>
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".tab-panel");
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            tabs.forEach((t) => t.classList.remove("active"));
+            panels.forEach((p) => p.classList.remove("active"));
+            tab.classList.add("active");
+            const target = tab.getAttribute("data-tab");
+            document.getElementById(`panel-${target}`)?.classList.add("active");
+        });
+    });
+</script>
+
+<style>
+    .hero {
+        position: relative;
+    }
+
+    .hero-brown {
+        background: var(--brown);
+        border-radius: 0 0 0 0;
+        position: relative;
+        padding-top: 80px; /* space for header */
+        overflow: hidden;
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        padding-top: 40px;
+        padding-bottom: 20px;
+    }
+
+    .hero-text {
+        z-index: 2;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        font-weight: 700;
+        color: var(--orange);
+        line-height: 1.2;
+        margin-bottom: 20px;
+    }
+
+    .hero-text p {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.7;
+        margin-bottom: 10px;
+    }
+
+    .hero-image {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        z-index: 2;
+    }
+
+    .hero-image img {
+        max-height: 420px;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+    }
+
+    /* Tabs */
+    .tabs-container {
+        padding-top: 20px;
+        padding-bottom: 30px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .tabs {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transition: all var(--transition);
+        cursor: pointer;
+    }
+
+    .tab:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: var(--white);
+    }
+
+    .tab.active {
+        background: var(--orange);
+        color: var(--brown);
+        border-color: var(--orange);
+    }
+
+    .tab-content {
+        min-height: 60px;
+    }
+
+    .tab-panel {
+        display: none;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.7;
+        max-width: 700px;
+        animation: fadeIn 0.4s ease;
+    }
+
+    .tab-panel.active {
+        display: block;
+    }
+
+    /* Wave */
+    .wave-bottom {
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        line-height: 0;
+        z-index: 1;
+    }
+
+    .wave-bottom svg {
+        display: block;
+        width: 100%;
+        height: 80px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-grid {
+            grid-template-columns: 1fr;
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .hero-image {
+            order: -1;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            max-height: 280px;
+        }
+
+        .tabs {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            font-size: 0.7rem;
+        }
+
+        .tab-content {
+            text-align: center;
+        }
+    }
+</style>

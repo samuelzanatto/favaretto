@@ -1,0 +1,216 @@
+---
+
+---
+
+<section class="mission-values">
+    <div class="container">
+        <div class="cards-wrapper">
+            <div class="card">
+                <div class="icon">
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            d="M12 2L2 7L12 12L22 7L12 2Z"
+                            stroke="#F4A261"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                        <path
+                            d="M2 17L12 22L22 17"
+                            stroke="#F4A261"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                        <path
+                            d="M2 12L12 17L22 12"
+                            stroke="#F4A261"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+                <h3>MISSÃO</h3>
+                <p>
+                    Sempre oferecer produtos de alta qualidade e serviços
+                    completos, que promovam a saúde e bem-estar dos pets, e a
+                    satisfação de nossos clientes.
+                </p>
+            </div>
+            <div class="card highlight-card">
+                <div class="icon">
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                            stroke="#5D4037"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                        <path
+                            d="M12 6V12L16 14"
+                            stroke="#5D4037"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+                <h3>VALORES</h3>
+                <p>
+                    Respeito, Honestidade, Transparência e Amor pelos animais.
+                    Foco no cliente e em oferecer um atendimento personalizado.
+                </p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z"
+                            stroke="#F4A261"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                        <path
+                            d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
+                            stroke="#F4A261"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+                <h3>VISÃO</h3>
+                <p>
+                    Ser reconhecida como a melhor loja de rações e acessórios da
+                    região, pela qualidade de seus produtos e excelência no
+                    atendimento.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .mission-values {
+        background-color: var(
+            --color-primary
+        ); /* Orange background from design */
+        padding-bottom: 4rem;
+        /* Negative margin to pull it up into the wave of the previous section if needed, 
+           but the wave is part of Hero, so this sits below. 
+           Wait, looking at design, these cards overlap the transition. 
+           Let's use a negative margin top to pull it up over the wave. */
+        margin-top: -5px; /* Adjust based on wave height */
+        position: relative;
+        z-index: 20;
+    }
+
+    .cards-wrapper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        transform: translateY(
+            -50%
+        ); /* Pull cards up so they straddle the sections */
+        margin-bottom: -4rem; /* Compensate for the pull up */
+    }
+
+    /* Wait, the design shows this section IS the orange wave part. 
+       Let's adjust. The Hero has the wave. This section continues the orange color.
+       The cards are inside the orange section. */
+
+    .mission-values {
+        background-color: #f4a261; /* The orange color */
+        padding-top: 2rem;
+        padding-bottom: 6rem;
+    }
+
+    .cards-wrapper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        /* No negative transform, just sit nicely in the orange area */
+    }
+
+    .card {
+        background-color: white;
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .highlight-card {
+        background-color: #5d4037; /* Dark brown center card */
+        color: white;
+        transform: scale(1.05); /* Slightly larger */
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .highlight-card h3 {
+        color: var(--color-primary);
+    }
+
+    .highlight-card p {
+        color: #ddd;
+    }
+
+    .highlight-card .icon svg path {
+        stroke: var(--color-primary); /* Orange icons on brown card */
+    }
+
+    h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--color-secondary);
+    }
+
+    p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #666;
+    }
+
+    .icon {
+        background-color: rgba(244, 162, 97, 0.1);
+        padding: 10px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .highlight-card .icon {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 768px) {
+        .cards-wrapper {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .highlight-card {
+            transform: scale(1);
+        }
+    }
+</style>
