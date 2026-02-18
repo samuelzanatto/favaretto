@@ -72,11 +72,32 @@ import Location from "../sections/Location.astro";
 
 		<!-- ============ HERO ============ -->
 		<section class="hero" id="inicio">
+			<!-- Slideshow Background -->
+			<div class="hero-slideshow">
+				<div class="hero-slide active">
+					<video class="hero-video" autoplay muted playsinline>
+						<source src="/drone2.MP4" type="video/mp4" />
+					</video>
+				</div>
+				<div class="hero-slide">
+					<img src="/hero1.png" alt="" />
+				</div>
+				<div class="hero-slide">
+					<img src="/hero2.png" alt="" />
+				</div>
+				<div class="hero-slide">
+					<img src="/hero3.png" alt="" />
+				</div>
+			</div>
+			<div class="hero-overlay"></div>
+
 			<div class="container hero-grid">
 				<div class="hero-text">
 					<h1>
-						Cuide do seu pet com carinho e qualidade: Encontre as
-						melhores marcas e produtos aqui!
+						Cuide do seu pet com carinho e qualidade: <span
+							class="hero-h1-white"
+							>Encontre as melhores marcas e produtos aqui!</span
+						>
 					</h1>
 					<p>
 						Nós da Casa de Rações Favaretto temos um compromisso com
@@ -108,9 +129,6 @@ import Location from "../sections/Location.astro";
 						>
 						ENTRAR EM CONTATO
 					</a>
-				</div>
-				<div class="hero-img">
-					<img src="/hero-pets.png" alt="Cão e gato felizes" />
 				</div>
 			</div>
 
@@ -343,6 +361,48 @@ import Location from "../sections/Location.astro";
 					mobileMenu?.classList.remove("open");
 				});
 			});
+
+			// ===== Hero Slideshow =====
+			(() => {
+				const slides = document.querySelectorAll(".hero-slide");
+				const video = document.querySelector(".hero-video");
+				if (!slides.length || !video) return;
+
+				let currentIndex = 0;
+				const imageDuration = 5000; // 5 seconds per image
+				let slideTimer = null;
+
+				function goToSlide(index) {
+					slides.forEach((s) => s.classList.remove("active"));
+					currentIndex = index;
+					slides[currentIndex].classList.add("active");
+
+					// If it's the video slide, play it and wait for it to end
+					if (currentIndex === 0) {
+						video.currentTime = 0;
+						video.play();
+					}
+				}
+
+				function nextSlide() {
+					const next = (currentIndex + 1) % slides.length;
+					goToSlide(next);
+
+					// If next is an image slide, set timer for 5s
+					if (next !== 0) {
+						slideTimer = setTimeout(nextSlide, imageDuration);
+					}
+					// If it's the video, the 'ended' event will trigger next
+				}
+
+				// When video ends, move to next slide
+				video.addEventListener("ended", () => {
+					nextSlide();
+				});
+
+				// Start: video plays first (already set as active)
+				video.play();
+			})();
 		</script>
 	</body>
 </html>
@@ -421,7 +481,7 @@ import Location from "../sections/Location.astro";
 		left: 0;
 		right: 0;
 		z-index: 100;
-		padding: 16px 0;
+		padding: 24px 0;
 	}
 	.header-inner {
 		display: flex;
@@ -435,12 +495,12 @@ import Location from "../sections/Location.astro";
 		z-index: 101;
 	}
 	.logo-img {
-		height: 36px;
+		height: 60px;
 		width: auto;
 		object-fit: contain;
 	}
 	.logo-text {
-		font-size: 1rem;
+		font-size: 1.15rem;
 		font-weight: 700;
 		color: var(--white);
 	}
@@ -453,8 +513,8 @@ import Location from "../sections/Location.astro";
 		gap: 28px;
 	}
 	.main-nav a {
-		font-size: 0.85rem;
-		font-weight: 500;
+		font-size: 1rem;
+		font-weight: 700;
 		color: rgba(255, 255, 255, 0.75);
 		transition: color 0.3s;
 	}
@@ -548,33 +608,58 @@ import Location from "../sections/Location.astro";
 
 	/* ========== HERO ========== */
 	.hero {
-		background: var(--brown);
+		background: #000; /* fallback while video loads */
 		position: relative;
-		padding-top: 180px;
-		padding-bottom: 200px;
+		padding-top: 240px;
+		padding-bottom: 280px;
 		overflow: hidden;
-		min-height: 600px;
+		min-height: 100vh;
 	}
 
-	/* Decorative swirl */
-	.hero-swirl {
+	/* Slideshow Background */
+	.hero-slideshow {
 		position: absolute;
 		top: 0;
-		left: -40px;
-		width: 350px;
-		height: 100%;
-		opacity: 1;
-		pointer-events: none;
-		z-index: 0;
-	}
-	.hero-swirl svg {
+		left: 0;
 		width: 100%;
 		height: 100%;
+		z-index: 0;
+	}
+
+	.hero-slide {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		transition: opacity 1.2s ease-in-out;
+	}
+
+	.hero-slide.active {
+		opacity: 1;
+	}
+
+	.hero-slide img,
+	.hero-video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.7);
+		z-index: 1;
 	}
 
 	.hero-grid {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 1fr;
 		gap: 30px;
 		align-items: center;
 		position: relative;
@@ -583,6 +668,7 @@ import Location from "../sections/Location.astro";
 	.hero-text {
 		position: relative;
 		z-index: 2;
+		max-width: 700px;
 	}
 	.hero-text h1 {
 		font-size: clamp(1.6rem, 3.5vw, 2.5rem);
@@ -591,9 +677,12 @@ import Location from "../sections/Location.astro";
 		line-height: 1.2;
 		margin-bottom: 24px;
 	}
+	.hero-h1-white {
+		color: var(--white);
+	}
 	.hero-text p {
 		font-size: 0.85rem;
-		color: rgba(255, 255, 255, 0.78);
+		color: rgba(255, 255, 255, 0.85);
 		line-height: 1.75;
 		margin-bottom: 8px;
 	}
@@ -622,30 +711,6 @@ import Location from "../sections/Location.astro";
 		box-shadow: 0 8px 24px rgba(232, 160, 48, 0.45);
 	}
 
-	/* Hero image */
-	.hero-img {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		width: 55%;
-		height: 100%;
-		z-index: 3;
-		pointer-events: none;
-		display: flex;
-		align-items: flex-end;
-		justify-content: flex-end;
-	}
-	.hero-img img {
-		width: auto;
-		height: 140%;
-		max-height: none; /* remove max-height constraint */
-		max-width: none;
-		margin-right: -40px;
-		filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.35));
-		transform: translateY(110px);
-		object-fit: contain;
-	}
-
 	/* Wave */
 	.hero-wave {
 		position: absolute;
@@ -653,7 +718,7 @@ import Location from "../sections/Location.astro";
 		left: 0;
 		width: 100%;
 		line-height: 0;
-		z-index: 1;
+		z-index: 3;
 	}
 	.hero-wave svg {
 		display: block;
@@ -702,9 +767,10 @@ import Location from "../sections/Location.astro";
 	.tabs-card {
 		background: var(--white);
 		border-radius: 30px;
-		padding: 60px 40px 40px;
+		padding: 70px 40px 60px;
 		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
 		max-width: 800px;
+		min-height: 220px;
 		margin: 0 auto;
 		text-align: center;
 		position: relative;
@@ -737,30 +803,10 @@ import Location from "../sections/Location.astro";
 			min-height: auto;
 		}
 		.hero-grid {
-			grid-template-columns: 1fr;
 			text-align: center;
-		}
-		.hero-img {
-			order: -1;
-			position: relative;
-			width: 100%;
-			height: auto;
-			right: auto;
-			bottom: auto;
-			justify-content: center;
-		}
-		.hero-img img {
-			max-height: 480px;
-			width: auto;
-			height: auto;
-			margin-right: 0;
-			transform: translateY(20px);
 		}
 		.hero-cta {
 			margin: 20px auto 0;
-		}
-		.hero-swirl {
-			display: none;
 		}
 		.tabs-row {
 			flex-wrap: wrap;
