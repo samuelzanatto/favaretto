@@ -37,49 +37,43 @@
         <div class="reviews-grid">
             <div class="review-card">
                 <div class="review-stars">★★★★★</div>
-                <p class="review-text">"Preço bom, bom atendimento."</p>
+                <p class="review-text">"Top demais atendimento 10 preço bom"</p>
                 <div class="reviewer">
                     <div class="avatar-img">
-                        <img
-                            src="https://i.pravatar.cc/150?img=12"
-                            alt="Oziel"
-                        />
+                        <img src="/avatar-vladmir.jpg" alt="Vladmir" />
                     </div>
-                    <span class="reviewer-name">Oziel Ribeiro</span>
+                    <span class="reviewer-name">Vladmir Gustavo</span>
                 </div>
             </div>
 
             <div class="review-card">
                 <div class="review-stars">★★★★★</div>
                 <p class="review-text">
-                    "Ótimo atendimento, preços bons, variedade de produtos. Nota
-                    mil."
+                    "Atendimento super atencioso, preços bom, só compro a ração
+                    das minhas gatinhas lá e levo para dar as vacinas e
+                    vermífugo lá, em relação a atendimento e preço para mim são
+                    os melhores da região."
                 </p>
                 <div class="reviewer">
                     <div class="avatar-img">
-                        <img
-                            src="https://i.pravatar.cc/150?img=33"
-                            alt="GianCarlo"
-                        />
+                        <img src="/avatar-janaina.jpg" alt="Janaina" />
                     </div>
-                    <span class="reviewer-name">GianCarlo Gagliardi</span>
+                    <span class="reviewer-name">Janaina Fontoura</span>
                 </div>
             </div>
 
             <div class="review-card">
                 <div class="review-stars">★★★★★</div>
                 <p class="review-text">
-                    "Excelente atendimento, grande variedade de produtos, preços
-                    muito bom!"
+                    "São bem atenciosos, algumas rações com o valor bem
+                    acessível, tanto que tem uma casa de ração a 4 quadras de
+                    casa, mais só peço deles fora a entrega que é gratuita."
                 </p>
                 <div class="reviewer">
                     <div class="avatar-img">
-                        <img
-                            src="https://i.pravatar.cc/150?img=47"
-                            alt="Viviane"
-                        />
+                        <img src="/avatar-ruan.jpg" alt="Ruan" />
                     </div>
-                    <span class="reviewer-name">Viviane Alves</span>
+                    <span class="reviewer-name">Ruan Pereira</span>
                 </div>
             </div>
         </div>
@@ -178,8 +172,190 @@
                 </a>
             </div>
         </div>
+
+        <!-- Gallery Carousel -->
+        <div class="gallery-section">
+            <h3 class="gallery-title">📸 Galeria</h3>
+            <p class="gallery-subtitle">
+                Confira alguns momentos especiais da nossa loja!
+            </p>
+            <div class="gallery-carousel" id="galleryCarousel">
+                <div class="gallery-track" id="galleryTrack">
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/1.jpg"
+                            alt="Galeria 1"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/2.jpg"
+                            alt="Galeria 2"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/3.jpg"
+                            alt="Galeria 3"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/4.jpg"
+                            alt="Galeria 4"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/5.jpg"
+                            alt="Galeria 5"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/6.jpg"
+                            alt="Galeria 6"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/7.jpg"
+                            alt="Galeria 7"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/8.jpg"
+                            alt="Galeria 8"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/9.jpg"
+                            alt="Galeria 9"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="gallery-item">
+                        <img
+                            src="/gallery/10.jpg"
+                            alt="Galeria 10"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+                <button
+                    class="gallery-btn gallery-prev"
+                    id="galleryPrev"
+                    aria-label="Anterior"
+                >
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><polyline points="15 18 9 12 15 6"></polyline></svg
+                    >
+                </button>
+                <button
+                    class="gallery-btn gallery-next"
+                    id="galleryNext"
+                    aria-label="Próximo"
+                >
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><polyline points="9 6 15 12 9 18"></polyline></svg
+                    >
+                </button>
+            </div>
+        </div>
     </div>
 </section>
+
+<script>
+    const track = document.getElementById("galleryTrack");
+    const prevBtn = document.getElementById("galleryPrev");
+    const nextBtn = document.getElementById("galleryNext");
+    if (track && prevBtn && nextBtn) {
+        const itemCount = track.querySelectorAll(".gallery-item").length;
+        let currentIndex = 0;
+        let autoInterval: ReturnType<typeof setInterval>;
+
+        function getVisible() {
+            if (window.innerWidth <= 480) return 1;
+            if (window.innerWidth <= 768) return 2;
+            return 3;
+        }
+
+        function updateCarousel() {
+            const step = 100 / getVisible();
+            track!.style.transform = `translateX(-${currentIndex * step}%)`;
+        }
+
+        function goNext() {
+            const maxIndex = itemCount - getVisible();
+            currentIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+            updateCarousel();
+        }
+
+        function goPrev() {
+            const maxIndex = itemCount - getVisible();
+            currentIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+            updateCarousel();
+        }
+
+        nextBtn.addEventListener("click", () => {
+            goNext();
+            resetAuto();
+        });
+        prevBtn.addEventListener("click", () => {
+            goPrev();
+            resetAuto();
+        });
+
+        function startAuto() {
+            autoInterval = setInterval(goNext, 3500);
+        }
+        function resetAuto() {
+            clearInterval(autoInterval);
+            startAuto();
+        }
+
+        const carousel = document.getElementById("galleryCarousel");
+        if (carousel) {
+            carousel.addEventListener("mouseenter", () =>
+                clearInterval(autoInterval),
+            );
+            carousel.addEventListener("mouseleave", startAuto);
+        }
+
+        window.addEventListener("resize", () => {
+            const maxIndex = itemCount - getVisible();
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+            updateCarousel();
+        });
+        startAuto();
+    }
+</script>
 
 <style>
     /* Merged Styles */
@@ -406,6 +582,100 @@
             width: 100%;
             max-width: 280px;
             justify-content: center;
+        }
+    }
+
+    /* ========== GALLERY CAROUSEL ========== */
+    .gallery-section {
+        text-align: center;
+        padding-top: 60px;
+        margin-top: 20px;
+        border-top: 1px solid #e0d6cc;
+    }
+    .gallery-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--brown);
+        margin-bottom: 8px;
+    }
+    .gallery-subtitle {
+        color: #8b7355;
+        font-size: 0.95rem;
+        margin-bottom: 32px;
+    }
+    .gallery-carousel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+    }
+    .gallery-track {
+        display: flex;
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .gallery-item {
+        min-width: calc(100% / 3);
+        padding: 0 8px;
+        box-sizing: border-box;
+    }
+    .gallery-item img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 16px;
+        display: block;
+        transition: transform 0.3s;
+    }
+    .gallery-item img:hover {
+        transform: scale(1.03);
+    }
+    .gallery-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--brown);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s;
+        z-index: 5;
+    }
+    .gallery-btn:hover {
+        background: var(--orange);
+        color: var(--white);
+        box-shadow: 0 6px 20px rgba(232, 160, 48, 0.4);
+    }
+    .gallery-prev {
+        left: 12px;
+    }
+    .gallery-next {
+        right: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .gallery-item {
+            min-width: 50%;
+        }
+    }
+    @media (max-width: 480px) {
+        .gallery-item {
+            min-width: 100%;
+        }
+        .gallery-btn {
+            width: 36px;
+            height: 36px;
+        }
+        .gallery-prev {
+            left: 8px;
+        }
+        .gallery-next {
+            right: 8px;
         }
     }
 </style>
